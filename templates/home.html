@@ -1,113 +1,271 @@
-<html>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Maths score predictor</title>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+    <style>
+        :root {
+            color-scheme: dark;
+            --bg: #000;
+            --field: #120d1c;
+            --line: #3b2d58;
+            --text: #f4f1fa;
+            --muted: #aaa0c0;
+            --purple: #7c3aed;
+            --lilac: #c4a7ff
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font: 1rem/1.5 "Atkinson Hyperlegible", system-ui, sans-serif
+        }
+
+        main {
+            max-width: 34rem;
+            margin: 0 auto;
+            padding: 3rem 1.25rem
+        }
+
+        h1 {
+            margin: 0 0 .5rem;
+            font-size: 2rem;
+            line-height: 1.2
+        }
+
+        h2 {
+            font-size: 1.15rem;
+            margin: 0 0 1rem;
+            color: var(--lilac)
+        }
+
+        p {
+            color: var(--muted);
+            margin: 0 0 2rem
+        }
+
+        section {
+            border-top: 1px solid var(--line);
+            padding: 1.5rem 0 .5rem
+        }
+
+        .field {
+            margin: 0 0 1.25rem;
+            border: 0;
+            padding: 0;
+            min-width: 0
+        }
+
+        label,
+        legend {
+            display: block;
+            margin-bottom: .4rem;
+            padding: 0
+        }
+
+        select,
+        input[type=number] {
+            width: 100%;
+            padding: .75rem;
+            font: inherit;
+            color: var(--text);
+            background: var(--field);
+            border: 1px solid var(--line);
+            border-radius: .5rem
+        }
+
+        .choices {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: .5rem
+        }
+
+        .choices label {
+            position: relative;
+            margin: 0
+        }
+
+        .choices input {
+            position: absolute;
+            opacity: 0
+        }
+
+        .choices span {
+            display: block;
+            text-align: center;
+            padding: .7rem;
+            background: var(--field);
+            border: 1px solid var(--line);
+            border-radius: .5rem;
+            cursor: pointer
+        }
+
+        .choices input:checked+span {
+            background: var(--purple);
+            border-color: var(--lilac)
+        }
+
+        .row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+            column-gap: 1rem
+        }
+
+        :focus-visible,
+        .choices input:focus-visible+span {
+            outline: 3px solid var(--lilac);
+            outline-offset: 2px
+        }
+
+        .button {
+            display: block;
+            width: 100%;
+            padding: .9rem;
+            font: inherit;
+            font-weight: 700;
+            text-align: center;
+            text-decoration: none;
+            color: #fff;
+            background: var(--purple);
+            border: 0;
+            border-radius: .5rem;
+            cursor: pointer
+        }
+
+        .button:hover {
+            background: #6d28d9
+        }
+
+        .result {
+            text-align: center;
+            margin-top: 2.5rem
+        }
+
+        .score {
+            display: inline-block;
+            min-width: 11rem;
+            padding: 1.5rem 1rem;
+            font-size: 3rem;
+            font-weight: 700;
+            border: 3px solid var(--lilac);
+            border-radius: 50%;
+            transform: rotate(-4deg)
+        }
+    </style>
+</head>
 
 <body>
-    <div class="login">
-        <h1>Student Exam Performance Indicator</h1>
+    <main>
+        <h1>Student exam performance</h1>
+        <p>Enter the student's details to predict their maths score.</p>
 
-        <form action="{{ url_for('predict_datapoint')}}" method="post">
-            <h1>
-                <legend>Student Exam Performance Prediction</legend>
-            </h1>
-            <div class="mb-3">
-                <label class="form-label">Gender</label>
-                <select class="form-control" name="gender" placeholder="Enter you Gender" required>
-                    <option class="placeholder" selected disabled value="">Select your Gender</option>
-                    <option value="male">
-                        Male
-                    </option>
-                    <option value="female">
-                        Female
-                    </option>
-                </select>
-            </div>
-            <div class="mb-3">
-                <label class="form-label">Race or Ethnicity</label>
-                <select class="form-control" name="ethnicity" placeholder="Enter you ethnicity" required>
-                    <option class="placeholder" selected disabled value="">Select Ethnicity</option>
-                    <option value="group A">
-                        Group A
-                    </option>
-                    <option value="group B">
-                        Group B
-                    </option>
-                    <option value="group C">
-                        Group C
-                    </option>
-                    <option value="group D">
-                        Group D
-                    </option>
-                    <option value="group E">
-                        Group E
-                    </option>
-                </select>
-            </div>
-            <div class="mb-3">
-                <label class="form-label">Parental Level of Education</label>
-                <select class="form-control" name="parental_level_of_education" placeholder="Enter you Parent Education"
-                    required>
-                    <option class="placeholder" selected disabled value="">Select Parent Education</option>
-                    <option value="associate's degree">
-                        associate's degree
-                    </option>
-                    <option value="bachelor's degree">
-                        bachelor's degree
-                    </option>
-                    <option value="high school">
-                        high school
-                    </option>
-                    <option value="master's degree">
-                        master's degree
-                    </option>
-                    <option value="some college">
-                        some college
-                    </option>
-                    <option value="some high school">
-                        some high school
-                    </option>
-                </select>
-            </div>
-            <div class="mb-3">
-                <label class="form-label">Lunch Type</label>
-                <select class="form-control" name="lunch" placeholder="Enter you Lunch" required>
-                    <option class="placeholder" selected disabled value="">Select Lunch Type</option>
-                    <option value="free/reduced">
-                        free/reduced
-                    </option>
-                    <option value="standard">
-                        standard
-                    </option>
-                </select>
-            </div>
-            <div class="mb-3">
-                <label class="form-label">Test preparation Course</label>
-                <select class="form-control" name="test_preparation_course" placeholder="Enter you Course" required>
-                    <option class="placeholder" selected disabled value="">Select Test_course</option>
-                    <option value="none">
-                        None
-                    </option>
-                    <option value="completed">
-                        Completed
-                    </option>
-                </select>
-            </div>
-            <div class="mb-3">
-                <label class="form-label">Reading Score out of 100</label>
-                <input class="form-control" type="number" name="reading_score" placeholder="Enter your Reading score"
-                    min='0' max='100' />
-            </div>
-            <div class="mb-3">
-                    <label class="form-label">Writing Score out of 100</label>
-                <input class="form-control" type="number" name="writing_score" placeholder="Enter your Writing score"
-                    min='0' max='100' />
-            </div>
-            <div class="mb-3">
-                <input class="btn btn-primary" type="submit" value="Predict your Maths Score" required />
-            </div>
+        <form action="{{ url_for('predict_datapoint', _anchor='result') }}" method="post">
+            <section>
+                <h2>About the student</h2>
+                <fieldset class="field">
+                    <legend>Gender</legend>
+                    <div class="choices">
+                        <label><input type="radio" name="gender" value="male" required {% if
+                                request.form.get('gender')=='male' %}checked{% endif %}><span>Male</span></label>
+                        <label><input type="radio" name="gender" value="female" required {% if
+                                request.form.get('gender')=='female' %}checked{% endif %}><span>Female</span></label>
+                    </div>
+                </fieldset>
+                <div class="field">
+                    <label for="ethnicity">Race or ethnicity</label>
+                    <select id="ethnicity" name="ethnicity" required>
+                        <option value="" disabled selected>Select a group</option>
+                        <option value="group A" {% if request.form.get('ethnicity')=='group A' %}selected{% endif %}>
+                            Group A</option>
+                        <option value="group B" {% if request.form.get('ethnicity')=='group B' %}selected{% endif %}>
+                            Group B</option>
+                        <option value="group C" {% if request.form.get('ethnicity')=='group C' %}selected{% endif %}>
+                            Group C</option>
+                        <option value="group D" {% if request.form.get('ethnicity')=='group D' %}selected{% endif %}>
+                            Group D</option>
+                        <option value="group E" {% if request.form.get('ethnicity')=='group E' %}selected{% endif %}>
+                            Group E</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="parental_level_of_education">Parental level of education</label>
+                    <select id="parental_level_of_education" name="parental_level_of_education" required>
+                        <option value="" disabled selected>Select education level</option>
+                        <option value="some high school" {% if
+                            request.form.get('parental_level_of_education')=='some high school' %}selected{% endif %}>
+                            Some high school</option>
+                        <option value="high school" {% if request.form.get('parental_level_of_education')=='high school'
+                            %}selected{% endif %}>High school</option>
+                        <option value="some college" {% if
+                            request.form.get('parental_level_of_education')=='some college' %}selected{% endif %}>Some
+                            college</option>
+                        <option value="associate's degree" {% if
+                            request.form.get('parental_level_of_education')=="associate's degree" %}selected{% endif %}>
+                            Associate's degree</option>
+                        <option value="bachelor's degree" {% if
+                            request.form.get('parental_level_of_education')=="bachelor's degree" %}selected{% endif %}>
+                            Bachelor's degree</option>
+                        <option value="master's degree" {% if
+                            request.form.get('parental_level_of_education')=="master's degree" %}selected{% endif %}>
+                            Master's degree</option>
+                    </select>
+                </div>
+                <fieldset class="field">
+                    <legend>Lunch type</legend>
+                    <div class="choices">
+                        <label><input type="radio" name="lunch" value="standard" required {% if
+                                request.form.get('lunch')=='standard' %}checked{% endif %}><span>Standard</span></label>
+                        <label><input type="radio" name="lunch" value="free/reduced" required {% if
+                                request.form.get('lunch')=='free/reduced' %}checked{% endif %}><span>Free or
+                                reduced</span></label>
+                    </div>
+                </fieldset>
+                <fieldset class="field">
+                    <legend>Test preparation course</legend>
+                    <div class="choices">
+                        <label><input type="radio" name="test_preparation_course" value="none" required {% if
+                                request.form.get('test_preparation_course')=='none' %}checked{% endif %}><span>Not
+                                taken</span></label>
+                        <label><input type="radio" name="test_preparation_course" value="completed" required {% if
+                                request.form.get('test_preparation_course')=='completed' %}checked{% endif
+                                %}><span>Completed</span></label>
+                    </div>
+                </fieldset>
+            </section>
+            <section>
+                <h2>Previous scores</h2>
+                <div class="row">
+                    <div class="field">
+                        <label for="reading_score">Reading score (0 to 100)</label>
+                        <input type="number" id="reading_score" name="reading_score" min="0" max="100" required
+                            value="{{ request.form.get('reading_score', '') }}">
+                    </div>
+                    <div class="field">
+                        <label for="writing_score">Writing score (0 to 100)</label>
+                        <input type="number" id="writing_score" name="writing_score" min="0" max="100" required
+                            value="{{ request.form.get('writing_score', '') }}">
+                    </div>
+                </div>
+            </section>
+            <button class="button" type="submit">Predict maths score</button>
         </form>
-        <h2>
-            THE prediction is {{results}}
-        </h2>
 
-        <body>
+        {% if results is defined and results is not none %}
+        <div class="result" id="result" role="status">
+            <h2>Predicted maths score</h2>
+            <div class="score">{{ "%.1f"|format(results|float) }}</div>
+        </div>
+        {% endif %}
+    </main>
+</body>
 
 </html>

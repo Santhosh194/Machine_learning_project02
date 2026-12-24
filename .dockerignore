@@ -1,0 +1,30 @@
+# Version control and local environments
+.git
+.gitignore
+.venv
+.venv_new
+.env
+.env.*
+
+# Python caches and build metadata
+__pycache__
+*.py[cod]
+*.egg-info
+.pytest_cache
+.ruff_cache
+.mypy_cache
+
+# Files not needed by the web service
+notebook
+logs
+catboost_info
+mlproject02.egg-info
+Dockerfile
+.dockerignore
+README.md
+main.py
+setup.py
+pyproject.toml
+uv.lock
+.python-version
+requirements.txt
