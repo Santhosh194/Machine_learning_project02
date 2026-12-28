@@ -11,7 +11,7 @@ An end-to-end machine learning web application that predicts a student's **maths
 The project covers the complete lifecycle: exploratory data analysis, modular training pipeline, model comparison, artifact persistence, a Flask web interface, a production-ready Docker image, and deployment on Render.
 
 <!-- TODO: Replace the placeholder below with your deployed Render URL -->
-**Live Demo:** https://YOUR-RENDER-SERVICE.onrender.com
+**Live Demo:** https://machine-learning-project02.onrender.com
 
 ---
 
